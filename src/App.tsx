@@ -1,7 +1,8 @@
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { PlayCircle, Calendar, Star, Ticket, Heart, ArrowRight, Video } from 'lucide-react';
 import tomafoxMascot from './assets/images/tomafox_mascot_1779954319494.png';
+import childhoodBg from './assets/images/childhood_memories_bg_1779956233533.png';
 
 // Data Placeholders
 const SERIES_DATA = [
@@ -36,6 +37,14 @@ const SERIES_DATA = [
     roles: "Arc & Arm",
     image: "https://i.ytimg.com/vi/cW9X4bXWmD8/maxresdefault.jpg",
     color: "from-red-600 to-orange-600"
+  },
+  {
+    title: "Melody of Secrets",
+    thaiTitle: "ความลับในบทเพลงที่บรรเลงไม่รู้จบ",
+    year: "2025",
+    roles: "Tankhun & Botpleng",
+    image: "https://i.ytimg.com/vi/ouGVE645dXE/maxresdefault.jpg",
+    color: "from-orange-500 to-red-500"
   }
 ];
 
@@ -112,8 +121,13 @@ export default function App() {
       </section>
 
       {/* Profiles Section */}
-      <section id="about" className="py-24 bg-white relative z-10">
-        <div className="max-w-7xl mx-auto px-6">
+      <section id="about" className="py-24 bg-white relative z-10 overflow-hidden">
+        {/* Childhood Memory Background */}
+        <div className="absolute inset-0 pointer-events-none opacity-20 flex items-center justify-center -z-10 mix-blend-multiply">
+          <img src={childhoodBg} alt="" className="w-full h-full object-cover sm:object-contain scale-125 md:scale-100 opacity-60" />
+        </div>
+        
+        <div className="max-w-7xl mx-auto px-6 relative">
           <div className="grid md:grid-cols-2 gap-12 lg:gap-24">
             
             {/* Force Profile */}
@@ -197,7 +211,7 @@ export default function App() {
             </a>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {SERIES_DATA.map((series, index) => (
               <motion.div 
                 key={series.title}
@@ -235,7 +249,10 @@ export default function App() {
 
       {/* Events / LOL Fancon */}
       <section id="events" className="py-32 relative overflow-hidden bg-white">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-red-50/50 to-orange-50/50" />
+        <div className="absolute inset-0 pointer-events-none opacity-20 flex items-center justify-center -z-10 mix-blend-multiply">
+          <img src="https://i.ytimg.com/vi/QORNla7u-k0/maxresdefault.jpg" alt="" className="w-full h-full object-cover blur-sm" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-red-50/80 to-orange-50/80 pointer-events-none -z-10" />
         
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="bg-gradient-to-br from-red-600 to-orange-500 rounded-[2.5rem] p-8 md:p-16 lg:p-20 overflow-hidden relative shadow-2xl shadow-red-500/20 text-white flex flex-col md:flex-row items-center justify-between gap-12">
@@ -287,6 +304,33 @@ export default function App() {
             </div>
 
           </div>
+          
+          {/* Fan Cams / Highlights */}
+          <div className="mt-20">
+            <div className="flex flex-col items-center mb-10 text-center">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-100/50 backdrop-blur-sm text-red-900 font-medium text-sm mb-4">
+                <Video className="w-4 h-4 text-red-600" />
+                <span>Concert Highlights</span>
+              </div>
+              <h3 className="text-3xl font-display font-semibold text-slate-900">
+                Force & Book: <span className="text-red-600">LOL 2026 Focus Videos</span>
+              </h3>
+              <p className="text-slate-500 mt-2">Fan cams and behind-the-scenes glimpses (Shared from X & YouTube)</p>
+            </div>
+            
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="aspect-video rounded-3xl overflow-hidden bg-slate-900 shadow-xl border-4 border-white/50 relative group">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/9mcBrs6s1O8" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen className="absolute inset-0"></iframe>
+              </div>
+              <div className="aspect-video rounded-3xl overflow-hidden bg-slate-900 shadow-xl border-4 border-white/50 relative group">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/X41Cmo7rJ-M" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen className="absolute inset-0"></iframe>
+              </div>
+              <div className="aspect-video rounded-3xl overflow-hidden bg-slate-900 shadow-xl border-4 border-white/50 relative group">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/NDRud7FXfEk" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen className="absolute inset-0"></iframe>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 
