@@ -1,0 +1,6 @@
+{
+  "name": "ForceBook Family",
+  "description": "Fan portal for Force Jiratchapong and Book Kasidet featuring series, events, and TomaFox.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
